@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noskaidro, cik pasargāts esi no ļaundariem internetā</title>
+<meta name="claude:search" content="Kiberdrošības tests jeb viktorīna latviešu valodā. No 20 jautājumu bankas katrā reizē izlozē 10 jautājumus nejaušā secībā par pikšķerēšanu, krāpnieciskām SMS un zvaniem, parolēm, divpakāpju autentifikāciju, Smart-ID, QR kodiem un Wi-Fi. Pēc katras atbildes skaidrojums ar avotiem, beigās humoristisks rezultāta tips stand-up stilā kartītē, ar kuru var dalīties, un saraksts ar pareizajām atbildēm. Vadāms ar tastatūru, tumši zaļa galvene ar telefona, makšķeres āķa un vairoga ilustrāciju.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1513);--ink:light-dark(#12201d,#e8efec);--mute:light-dark(#4d5e5a,#9fb3ad);--deep:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--ok:light-dark(#0b7a5c,#5fd3a8);--bad:light-dark(#c4402c,#ff8a78);--card:light-dark(#f3f7f5,#16201d);--line:light-dark(#d5e0dc,#2a3834)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+header{background:var(--deep);color:#fff}
+.in{max-width:820px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1fr) clamp(96px,30vw,260px);gap:clamp(12px,3vw,32px);align-items:center}
+.top svg{width:100%;height:auto;display:block}
+h1{font:700 clamp(30px,6vw,50px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 8px}
+header p{margin:0;color:var(--lime)}
+.bar{height:8px;background:rgba(255,255,255,.18);border-radius:4px;margin-top:18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lime);width:0;transition:width .3s}
+.count{margin-top:8px;font-size:14px;color:var(--lime)}
+h2{font:700 clamp(21px,3.4vw,28px)/1.25 "Inter Tight",Inter,sans-serif;margin:0 0 20px}
+.opts{display:grid;gap:12px}
+button{font:inherit;color:inherit;cursor:pointer}
+.opt{display:grid;grid-template-columns:32px minmax(0,1fr) 24px;gap:12px;align-items:center;width:100%;text-align:left;min-height:56px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card)}
+.opt .l{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--bg);border:1px solid var(--line);font-weight:600;font-size:14px}
+.opt .m{font-weight:700;font-size:20px;text-align:center}
+.opt:hover:not(:disabled){border-color:var(--ok)}
+.opt:focus-visible,.go:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:light-dark(#e6f5ee,#123128)}.opt.right .m{color:var(--ok)}
+.opt.wrong{border-color:var(--coral);background:light-dark(#ffece8,#3a1d18)}.opt.wrong .m{color:var(--bad)}
+.fb{margin-top:20px;padding:16px 18px;border-radius:12px;background:var(--card);border-left:6px solid var(--ok)}
+.fb.bad{border-left-color:var(--coral)}
+.fb b{display:block;margin-bottom:4px}
+.fb small{display:block;margin-top:10px;color:var(--mute);font-size:14px}
+.fb a,.rev a{color:inherit}
+.go{margin-top:20px;min-height:48px;padding:12px 24px;border:0;border-radius:12px;background:var(--deep);color:#fff;font-weight:600}
+.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:center;margin-bottom:12px}
+.score{font:700 clamp(56px,12vw,96px)/1 "Inter Tight",Inter,sans-serif;color:var(--ok)}
+.res h2{margin:0}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 28px}
+.dots span{width:28px;height:10px;border-radius:5px;background:var(--ok)}.dots span.x{background:var(--coral)}
+h3{font:700 20px/1.3 "Inter Tight",Inter,sans-serif;margin:28px 0 12px}
+.rev{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rev li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.rev .k{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:#fff;font-weight:700;background:var(--ok)}
+.rev li.x .k{background:var(--coral)}
+.rev b{display:block}
+.rev span{display:block;font-size:15px;color:var(--mute)}
+.rev span.c{color:var(--ok)}
+ol.tips{padding-left:20px}ol.tips li{margin-bottom:8px}
+.kbd{display:none;margin-top:6px!important;font-size:14px;opacity:.8}
+@media (hover:hover) and (pointer:fine){.kbd{display:block}}
+.card{position:relative;overflow:hidden;background:var(--deep);color:#fff;border-radius:20px;padding:clamp(22px,4vw,36px);margin-bottom:16px}
+.card .tag{font-size:14px;color:var(--lime);margin:0 0 6px}
+.card .who{font:700 clamp(28px,6vw,44px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 14px;max-width:85%}
+.card .pts{position:absolute;right:clamp(16px,3vw,32px);top:clamp(16px,3vw,28px);font:700 clamp(28px,6vw,44px)/1 "Inter Tight",Inter,sans-serif;color:var(--lime)}
+.card .joke{margin:0;font-size:17px;line-height:1.6;max-width:62ch}
+.card .meter{display:flex;gap:5px;margin:20px 0 16px}
+.card .meter span{flex:1;height:10px;border-radius:5px;background:rgba(255,255,255,.18)}
+.card .meter span.on{background:var(--lime)}
+.card .foot{font-size:14px;color:var(--lime);border-top:1px solid rgba(255,255,255,.2);padding-top:12px;overflow-wrap:anywhere}
+.share{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+.share .go{margin:0}
+.share a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:12px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+.share a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.msg{min-height:24px;font-size:15px;color:var(--ok);margin:4px 0 0}
+#manual{width:100%;font:15px/1.5 Inter,sans-serif;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-top:8px}
+@media (max-width:560px){
+  .band{padding-block:18px}
+  .top{grid-template-columns:minmax(0,1fr) 84px;gap:10px}
+  h1{font-size:26px}
+  header p{font-size:15px}
+  .go{width:100%}
+  .share a{flex:1;justify-content:center}
+  .opt{grid-template-columns:28px minmax(0,1fr) 20px;gap:10px;padding:12px}
+  .opt .l{width:28px;height:28px}
+}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<div class="top">
+<div>
+<h1>Noskaidro, cik pasargāts esi no ļaundariem internetā</h1>
+<p>10 jautājumi, katru reizi citi. Beigās uzzināsi, cik pasargāts esi internetā.</p>
+<p class="kbd">Tastatūra: A–D vai 1–4 atbildei, Enter nākamajam jautājumam.</p>
+</div>
+<svg viewBox="0 0 260 230" role="img" aria-label="Telefons ar aizdomīgu ziņu, pie kuras karājas makšķeres āķis, un zaļš vairogs ar ķeksīti">
+<ellipse cx="128" cy="214" rx="96" ry="10" fill="#002e27"/>
+<rect x="56" y="34" width="122" height="176" rx="20" fill="#0b1f1b"/>
+<rect x="60" y="38" width="114" height="168" rx="17" fill="#163a33"/>
+<rect x="66" y="48" width="102" height="148" rx="10" fill="#f4f8f6"/>
+<rect x="100" y="42" width="34" height="5" rx="2.5" fill="#0b1f1b"/>
+<rect x="74" y="62" width="40" height="7" rx="3.5" fill="#9fb3ad"/>
+<path d="M76 84 h78 a8 8 0 0 1 8 8 v42 a8 8 0 0 1 -8 8 h-70 l-10 9 v-9 a8 8 0 0 1 -6 -8 v-42 a8 8 0 0 1 8 -8z" fill="#ffffff" stroke="#d5e0dc"/>
+<rect x="82" y="94" width="66" height="6" rx="3" fill="#4d5e5a"/>
+<rect x="82" y="106" width="54" height="6" rx="3" fill="#4d5e5a"/>
+<rect x="82" y="122" width="62" height="8" rx="4" fill="#ff6f59"/>
+<rect x="74" y="162" width="86" height="22" rx="11" fill="#e6f5c8"/>
+<path d="M130 0 V114" stroke="#9fb3ad" stroke-width="2"/>
+<path d="M130 114 v14 a10 10 0 0 1 -20 0 v-6" fill="none" stroke="#3c4e4a" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M110 118 l-5 7 l8 -1 z" fill="#3c4e4a"/>
+<path d="M196 112 l44 16 v34 c0 26 -20 42 -44 52 c-24 -10 -44 -26 -44 -52 v-34z" fill="#2fbf8a"/>
+<path d="M196 112 l44 16 v34 c0 26 -20 42 -44 52z" fill="#1f9c70"/>
+<path d="M196 120 l36 13 v28 c0 21 -16 34 -36 43" fill="none" stroke="#7fe0b8" stroke-width="2" opacity=".6"/>
+<path d="M176 160 l14 14 l26 -28" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+<div class="bar"><i id="bar"></i></div>
+<div class="count" id="count"></div>
+</div></header>
+<main class="band"><div class="in" id="app"></div></main>
+
+<script>
+{
+const Q = [
+  {t:"Bankas e-pasts ar steidzamu saiti",
+   q:"Saņem e-pastu \"no bankas\": \"Jūsu konts tiks bloķēts 24 stundu laikā. Apstipriniet datus šeit: swedbank-verify.com\". Ko darīt?",
+   o:["Uzspiest saiti un ātri apstiprināt datus","Atbildēt uz e-pastu un pajautāt, vai tas ir īsts","Neklikšķināt uz saites, bet atvērt bankas lietotni vai lapu pašam","Pārsūtīt e-pastu draugiem, lai brīdinātu"],
+   a:2, e:"Tā ir pikšķerēšana: krāpnieku vēstule, kas izliekas par uzticamu iestādi. Pazīmes ir steiga, draudi un adrese, kas tikai līdzinās īstajai. Bankas lapu vienmēr atver pats, ierakstot adresi vai izmantojot lietotni.",
+   s:[["CISA: Recognize and report phishing","https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"],["CERT.LV: Incidenti","https://cert.lv/lv/incidenti"]]},
+  {t:"SMS par aizturētu sūtījumu",
+   q:"Saņem SMS: \"Jūsu sūtījums aizturēts. Samaksājiet 1,99 EUR muitas nodevu: saite\". Ko tas visticamāk nozīmē?",
+   o:["Tā ir krāpšana, kas vēlas iegūt kartes datus","Tas ir parasts pasta paziņojums","Jāsamaksā, jo summa ir maza","Jāatbild ar savu adresi"],
+   a:0, e:"Viltotas \"pakas\" SMS ir viens no biežākajiem krāpšanas veidiem Latvijā, un krāpnieki uzdodas arī par Latvijas Pastu, DPD un Omniva. Mērķis ir izkrāpt kartes datus. Sūtījuma statusu pārbaudi tikai kurjera oficiālajā lapā vai lietotnē, un krāpniecisku SMS vari pārsūtīt CERT.LV uz +371 23230444.",
+   s:[["LV portāls: SMS krāpnieki (2025)","https://lvportals.lv/dienaskartiba/378905-sms-krapnieki-vel-aizvien-liels-drauds-iedzivotajiem-2025"],["CERT.LV: Kontakti","https://cert.lv/lv/kontakti"]]},
+  {t:"Visdrošākā parole",
+   q:"Kura parole ir visdrošākā?",
+   o:["P@ssw0rd!","Anna1985","zils-kalns-tejkanna-vilciens","Qw3rty!"],
+   a:2, e:"Garums ir svarīgāks par sarežģītiem simboliem. ASV standarts NIST iesaka vismaz 15 rakstzīmes, ja parole ir vienīgā aizsardzība, un aizliedz pieprasīt obligātus simbolu sajaukumus. Daži nejauši vārdi kopā veido garu paroli, ko ir grūti uzminēt, bet viegli atcerēties. Vārdi, dzimšanas gadi un aizstājumi kā @ vietā a ir krāpnieku sarakstos jau sen.",
+   s:[["NIST SP 800-63B-4","https://pages.nist.gov/800-63-4/sp800-63b.html"],["NCSC (UK): Three random words","https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/three-random-words"]]},
+  {t:"Viena parole visur",
+   q:"Kāpēc nevajag izmantot vienu un to pašu paroli vairākās vietnēs?",
+   o:["Tāpēc, ka vietnes to aizliedz","Ja paroli nopludina vienā vietnē, krāpnieki to izmēģinās visur citur","Vienādas paroles ātrāk novecojas","Tā nav problēma, ja parole ir gara"],
+   a:1, e:"Paroļu noplūdes notiek bieži, un krāpnieki automātiski izmēģina nopludinātās paroles citās vietnēs. Ja katrā vietnē ir sava parole, viena noplūde neatver visus kontus. Paroļu pārvaldnieks (programma, kas droši glabā paroles) palīdz tās atcerēties.",
+   s:[["NCSC (UK): Strong password for email","https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/use-a-strong-and-separate-password-for-email"],["CISA: Use strong passwords","https://www.cisa.gov/secure-our-world/use-strong-passwords"]]},
+  {t:"Divpakāpju autentifikācija",
+   q:"Kas ir divpakāpju autentifikācija?",
+   o:["Divas dažādas paroles vienam kontam","Pieteikšanās ar paroli un vēl vienu apliecinājumu, piemēram, kodu telefonā","Paroles maiņa divreiz gadā","Pieteikšanās no diviem datoriem"],
+   a:1, e:"Divpakāpju autentifikācija prasa ne tikai paroli, bet arī otru pierādījumu: kodu lietotnē, SMS vai apstiprinājumu telefonā. Pat ja krāpnieks uzzina paroli, bez otrā soļa viņš kontā netiks. Ieslēdz to vismaz e-pastam un bankai.",
+   s:[["CISA: Turn on MFA","https://www.cisa.gov/secure-our-world/turn-mfa"],["NCSC (UK): 2-step verification","https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/activate-2-step-verification-on-your-email"]]},
+  {t:"Zvans \"no bankas\" un Smart-ID PIN",
+   q:"Zvana \"bankas drošības dienests\": kontā ir aizdomīgs darījums, un tev jāapstiprina Smart-ID ar PIN kodu, lai to apturētu. Ko darīt?",
+   o:["Apstiprināt, jo zvanītājs zina tavu vārdu","Nosaukt PIN kodu, bet neapstiprināt","Nolikt klausuli un pašam piezvanīt uz bankas oficiālo numuru","Palūgt zvanītājam atsūtīt e-pastu"],
+   a:2, e:"Smart-ID un neviens uzticams pakalpojuma sniedzējs nekad neprasa tavus PIN kodus. Neapstiprini Smart-ID pieprasījumu, ko neesi sācis pats: ievadot PIN, tu apstiprini darbību, ko sāka krāpnieks. Zvanītāja numuru var viltot, tāpēc noliec klausuli un piezvani bankai pats.",
+   s:[["Smart-ID: Scam protection","https://www.smart-id.com/?p=8171"],["SEB: Smart-ID lietotājus aicina būt uzmanīgiem","https://seb.lv/jaunumi/2019-12-08/smart-id-lietotajus-aicina-but-uzmanigiem"],["Valsts policija: telefonkrāpnieki vilto numurus (2023)","https://lvportals.lv/dienaskartiba/348472-telefonkrapnieki-arvien-biezak-uzdodas-par-valsts-parvaldes-iestazu-darbiniekiem-un-vilto-telefona-numurus-2023"]]},
+  {t:"Bezmaksas Wi-Fi kafejnīcā",
+   q:"Kafejnīcā ir bezmaksas Wi-Fi bez paroles. Kas ir drošākā rīcība?",
+   o:["Pieslēgties un uzreiz maksāt rēķinus","Pārliecināties, ka tīkls tiešām ir kafejnīcas, bet bankas darbībām izmantot mobilos datus","Nekad nelietot nevienu Wi-Fi","Izslēgt telefona ekrāna bloķēšanu"],
+   a:1, e:"Krāpnieki var izveidot tīklu ar līdzīgu nosaukumu un vērot datus. Lielākā daļa vietņu šodien izmanto šifrētu savienojumu (https), tomēr svarīgām darbībām drošāki ir mobilie dati. Pajautā darbiniekiem precīzu tīkla nosaukumu.",
+   s:[["Get Cyber Safe (Kanāda): Public Wi-Fi","https://www.getcybersafe.gc.ca/en/secure-your-connections/public-wi-fi"],["NCSC (Šveice): Public WiFi","https://www.ncsc.admin.ch/ncsc/en/home/aktuell/im-fokus/2024/wochenrueckblick_29.html"]]},
+  {t:"Drošības atjauninājums",
+   q:"Telefons piedāvā drošības atjauninājumu. Ko darīt?",
+   o:["Atlikt, jo atjauninājumi palēnina telefonu","Uzstādīt pēc iespējas ātrāk","Uzstādīt tikai tad, ja kaut kas nedarbojas","Atjauninājumi nav vajadzīgi, ja ir antivīruss"],
+   a:1, e:"Drošības atjauninājumi labo kļūdas, caur kurām krāpnieki var iekļūt ierīcē. Daļu kļūdu krāpnieki sāk izmantot jau pirmajā nedēļā pēc to publiskošanas. Ieslēdz automātiskos atjauninājumus.",
+   s:[["CISA: Update software","https://www.cisa.gov/secure-our-world/update-software"],["Mandiant: Time-to-exploit trends 2023","https://cloud.google.com/blog/topics/threat-intelligence/time-to-exploit-trends-2023"]]},
+  {t:"Izspiedējvīruss un rezerves kopijas",
+   q:"Izspiedējvīruss (ļaunprogrammatūra, kas nošifrē failus un prasa izpirkuma maksu) ir nošifrējis datoru. Kas palīdzēs visvairāk?",
+   o:["Samaksāt izpirkumu","Rezerves kopijas, kas glabātas atsevišķi no datora","Restartēt datoru","Pārdēvēt failus"],
+   a:1, e:"Ja failiem ir nesena rezerves kopija atsevišķā diskā vai mākonī, tos var atjaunot bez maksāšanas. Samaksa negarantē, ka faili tiks atgūti. Kopiju glabā atvienotu no datora, jo daudzi izspiedējvīrusi meklē un šifrē arī pieejamās kopijas.",
+   s:[["CISA: StopRansomware Guide","https://www.cisa.gov/stopransomware/ransomware-guide"],["NCSC (UK): Back up your data","https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/always-back-up-your-most-important-data"]]},
+  {t:"Kur ziņot par pikšķerēšanu",
+   q:"Kur Latvijā var ziņot par pikšķerēšanas e-pastu vai krāpniecisku vietni?",
+   o:["CERT.LV","Tikai savam interneta pakalpojumu sniedzējam","Nekur, tas nav nepieciešams","Uzņēmumu reģistram"],
+   a:0, e:"CERT.LV ir Latvijas Kiberincidentu novēršanas institūcija. Par pikšķerēšanu var ziņot, pārsūtot vēstuli uz cert@cert.lv vai zvanot +371 67085888 (visu diennakti). Krāpnieciskas SMS var pārsūtīt uz +371 23230444. Ja esi zaudējis naudu, uzreiz zvani bankai un ziņo Valsts policijai.",
+   s:[["CERT.LV: Kontakti","https://cert.lv/lv/kontakti"],["CERT.LV: Par mums","https://cert.lv/lv/par-mums"],["IeM / Valsts policija: krāpnieki un bankas dati","https://iem.gov.lv/en/article/fraudsters-are-still-charge-false-scouting-internet-banking-access-data-national-police-are-asking-be-careful"]]},
+  {t:"Slēdzene un https adresē",
+   q:"Vietnes adreses joslā redzama slēdzenes ikona, un adrese sākas ar https. Ko tas nozīmē?",
+   o:["Vietne noteikti ir droša un īsta","Savienojums ir šifrēts, bet vietne joprojām var piederēt krāpniekiem","Vietni ir pārbaudījusi valsts","Vietnē nevar būt vīrusu"],
+   a:1, e:"Slēdzene nozīmē tikai to, ka dati starp tevi un vietni tiek šifrēti. Krāpnieki arī izmanto https, lai viltotas lapas izskatītos uzticamas. Pārbaudi pašu adresi: vai tajā nav kļūdu vai lieku vārdu.",
+   s:[["FBI IC3: Cyber actors exploit 'secure' websites","https://www.ic3.gov/PSA/2019/PSA190610"],["Nextgov: The lock icon doesn't mean that website is safe","https://nextgov.com/cybersecurity/2019/06/fbi-warning-lock-icon-doesnt-mean-website-safe/157629"]]},
+  {t:"QR kods uz stāvvietas automāta",
+   q:"Uz stāvvietas automāta ir uzlīmēts QR kods ar uzrakstu \"Maksā ātri šeit\". Kas ir drošākā rīcība?",
+   o:["Noskenēt un samaksāt ar karti","Maksāt oficiālajā lietotnē vai automātā, un pirms QR atvēršanas pārbaudīt, uz kādu adresi tas ved","Noskenēt, jo QR kodi nevar būt bīstami","Nofotografēt kodu un nosūtīt draugam"],
+   a:1, e:"Krāpnieki pār īstajiem QR kodiem uzlīmē savus, kas ved uz viltotu maksājuma lapu. Šo krāpšanu sauc par QR pikšķerēšanu. Maksā ar lietotni, kas tev jau ir, un pirms atvēršanas apskati, uz kādu adresi kods ved.",
+   s:[["CNBC: FTC warns about QR codes (2023)","https://www.cnbc.com/2023/12/07/qr-codes-may-be-a-gateway-to-identity-theft-ftc-warns.html"],["CBC: What to know about quishing (2025)","https://www.cbc.ca/lite/story/1.7587253"]]},
+  {t:"\"Čau, mammu! Jauns numurs\"",
+   q:"No nezināma numura pienāk ziņa: \"Čau, mammu! Man salūza telefons, šis ir mans jaunais numurs. Uzraksti WhatsApp, steidzami vajag naudu.\" Ko darīt?",
+   o:["Pārskaitīt naudu, jo bērnam vajag palīdzību","Piezvanīt bērnam uz veco, zināmo numuru, pirms kaut ko dari","Atbildēt uz jauno numuru un pajautāt, kā iet","Saglabāt jauno numuru kontaktos"],
+   a:1, e:"Šī ir Latvijā izplatīta krāpšanas shēma, kurā izkrāpti tūkstošiem eiro. Valsts policija iesaka vispirms sazvanīt bērnu uz zināmo numuru. Ja nauda jau pārskaitīta, uzreiz ziņo bankai un tad Valsts policijai.",
+   s:[["Valsts policija (LV portāls, 2023)","https://lvportals.lv/dienaskartiba/354414-krapnieki-no-iedzivotajiem-ar-viltu-iegust-20-tukstosus-eiro-2023"],["LSM: «Čau, mammu!» krāpnieku shēma (2023)","https://www.lsm.lv/raksts/zinas/latvija/25.09.2023-cau-mammu-jauna-krapnieku-shema-whatsapp-seniorem-izkrapti-jau-32-tukstosi-eiro.a525276/"]]},
+  {t:"Investīciju reklāma ar pazīstamu cilvēku",
+   q:"Ziņu portālā redzi rakstu: pazīstama amatpersona stāsta, kā nopelnījusi tūkstošus jaunā investīciju platformā, un sola garantētus ienākumus. Kas tas visticamāk ir?",
+   o:["Uzticams padoms, jo to stāsta pazīstams cilvēks","Krāpnieciska reklāma ar pazīstama cilvēka tēlu un viltotu ziņu portāla noformējumu","Valsts atbalstīta programma","Bankas īpašais piedāvājums"],
+   a:1, e:"Krāpnieki veido viltotus ziņu rakstus ar pazīstamu cilvēku attēliem un sola garantētus ienākumus. Vai finanšu pakalpojumu sniedzējam ir licence darbībai Latvijā, var pārbaudīt Latvijas Bankas tīmekļvietnē.",
+   s:[["Valsts policija: viltus ziņu portāls (2026)","https://lvportals.lv/dienaskartiba/392490-viltus-zinu-portals-un-atpazistamas-valsts-amatpersonas-tels-ka-krapnieki-iegust-cilveku-uzticibu-investiciju-shemam-2026"],["PTAC: krāpnieciskas reklāmas (2026)","https://lvportals.lv/dienaskartiba/385274-ptac-bridina-latvijas-medijos-tiek-izplatitas-krapnieciskas-reklamas-par-garantetiem-pasivajiem-ienakumiem-2026"]]},
+  {t:"Zvans \"no Microsoft\"",
+   q:"Zvana \"Microsoft tehniskais atbalsts\": datorā atrasts vīruss, un tev jāinstalē programma, lai viņi to attālināti salabotu. Ko darīt?",
+   o:["Instalēt programmu un ļaut palīdzēt","Nolikt klausuli: Microsoft pats nezvana, lai piedāvātu atbalstu","Nosaukt datora paroli, bet neko neinstalēt","Samaksāt par palīdzību ar dāvanu karti"],
+   a:1, e:"Microsoft nezvana bez tava pieprasījuma, lai piedāvātu tehnisko atbalstu, un tā kļūdu paziņojumos nekad nav tālruņa numura. Attālinātās piekļuves programma ļautu krāpniekam vadīt tavu datoru.",
+   s:[["Microsoft: Protect yourself from tech support scams","https://support.microsoft.com/en-us/help/4013405"],["Microsoft Learn: Tech support scams","https://learn.microsoft.com/defender-endpoint/malware/support-scams"]]},
+  {t:"Smart-ID kontroles kods",
+   q:"Pieslēdzies internetbankai, un Smart-ID lietotnē parādās kontroles kods. Kas jāpārbauda pirms PIN ievadīšanas?",
+   o:["Neko, PIN var ievadīt uzreiz","Vai kods lietotnē sakrīt ar kodu bankas lapā un vai darbību sāki pats","Vai kods ir pāra skaitlis","Vai telefonam ir pilns akumulators"],
+   a:1, e:"Kontroles kods ļauj pārliecināties, ka apstiprini tieši to darbību, ko sāki pats. Dažkārt lietotne rāda trīs kodus, un jāizvēlas tas, ko rāda vietne: nepareiza izvēle darbību atceļ. Ja kodi nesakrīt vai darbību neesi sācis, PIN neievadi.",
+   s:[["Smart-ID: Why do I see 3 control codes?","https://www.smart-id.com/?p=5352"],["Smart-ID dokumentācija: verification code","https://sk-eid.github.io/smart-id-documentation/rp-api/notification_based_flows.html"]]},
+  {t:"Parole ievadīta viltotā lapā",
+   q:"Tu pa kļūdai ievadīji e-pasta paroli viltotā lapā. Kas jādara vispirms?",
+   o:["Neko, ja nekas slikts vēl nav noticis","Uzreiz nomainīt paroli šim un visiem kontiem ar to pašu paroli un ieslēgt divpakāpju autentifikāciju","Izdzēst pārlūka vēsturi","Pagaidīt nedēļu un tad nomainīt paroli"],
+   a:1, e:"Krāpnieks var izmantot paroli uzreiz. NCSC iesaka nomainīt paroli uzlauztajam kontam un visiem kontiem ar to pašu paroli, pārbaudīt e-pasta pārsūtīšanas noteikumus un ieslēgt divpakāpju autentifikāciju. Ja ievadīji bankas datus, zvani bankai.",
+   s:[["NCSC (UK): Recovering a hacked account","https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account"],["NCSC (UK): Phishing, what to do","https://www.ncsc.gov.uk/collection/phishing-scams/what-to-do"]]},
+  {t:"Pielikums, kas prasa iespējot makrosus",
+   q:"Kolēģis negaidīti atsūta e-pastu ar pielikumu \"Rekins.docm\". Atverot dokuments lūdz nospiest \"Iespējot saturu\". Ko darīt?",
+   o:["Iespējot saturu, jo sūtītājs ir pazīstams","Neiespējot un pārjautāt kolēģim pa telefonu, vai viņš to tiešām sūtīja","Pārsūtīt dokumentu visai nodaļai","Atvērt dokumentu telefonā"],
+   a:1, e:"\"Iespējot saturu\" ieslēdz makrosus: mazas programmas dokumentā, ar kurām krāpnieki instalē ļaunprogrammatūru. Tāpēc Microsoft makrosus no interneta pēc noklusējuma bloķē. Kolēģa konts var būt uzlauzts, tāpēc pārjautā viņam citā veidā, nevis atbildot uz šo e-pastu.",
+   s:[["NCSC (UK): Macro security for Microsoft Office","https://www.ncsc.gov.uk/guidance/macro-security-for-microsoft-office"],["Microsoft Learn: Macros from the internet are blocked","https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked"],["FBI IC3: confirm suspicious e-mail from a known contact","https://www.ic3.gov/PSA/2019/PSA190610"]]},
+  {t:"Lietotne no nezināmas vietnes",
+   q:"Draugs atsūta saiti, lai lejupielādētu maksas lietotnes \"bezmaksas\" versiju no nezināmas vietnes, nevis no Google Play vai App Store. Kāpēc tas ir riskanti?",
+   o:["Nav riska, lietotnes visur ir vienādas","Oficiālajos veikalos lietotnes pārbauda, bet citur tās var saturēt ļaunprogrammatūru","Lietotne patērēs vairāk akumulatora","Lietotne aizņems vairāk vietas"],
+   a:1, e:"Oficiālie lietotņu veikali pārbauda lietotnes pirms publicēšanas. Lietotnes no citām vietnēm var saturēt ļaunprogrammatūru, tāpēc NCSC un CISA iesaka lejupielādēt tikai no oficiāliem veikaliem.",
+   s:[["NCSC (UK): Protecting your devices","https://www.ncsc.gov.uk/collection/small-organisations-guide-to-cyber-security/protecting-your-devices"],["CISA: Mobile device checklist (PDF)","https://www.cisa.gov/sites/default/files/publications/CEG_Mobile%20Device%20Cybersecurty%20Checklist%20for%20Consumers.pdf"]]},
+  {t:"Telefona ekrāna bloķēšana",
+   q:"Kā vislabāk aizsargāt telefonu gadījumam, ja to pazaudē?",
+   o:["Neslēgt ekrānu, lai atradējs var piezvanīt īpašniekam","Ekrāna bloķēšana ar vismaz 6 ciparu PIN vai stipru paroli, vēl labāk ar pirksta nospiedumu vai sejas atpazīšanu","PIN 1234, jo to viegli atcerēties","Uzlīme ar PIN kodu uz telefona vāciņa"],
+   a:1, e:"Ekrāna bloķēšana neļauj svešiniekam piekļūt tavam e-pastam, bankai un fotogrāfijām. NCSC iesaka vismaz 6 ciparu PIN vai stipru paroli, vēl labāk kopā ar pirksta nospiedumu vai sejas atpazīšanu.",
+   s:[["NCSC (UK): Protecting your devices","https://www.ncsc.gov.uk/collection/small-organisations-guide-to-cyber-security/protecting-your-devices"],["CISA: Mobile device checklist (PDF)","https://www.cisa.gov/sites/default/files/publications/CEG_Mobile%20Device%20Cybersecurty%20Checklist%20for%20Consumers.pdf"]]}
+];
+const N = 10, L = ["A","B","C","D"];
+const URL_ = /\.github\.io$/.test(location.hostname) ? location.origin + location.pathname : "https://claude.ai/artifact/JH93cxJJBJubHfzDXbvGWs";
+const TITLE = "Noskaidro, cik pasargāts esi no ļaundariem internetā";
+const TIPS = ["Neklikšķini uz saitēm steidzamās ziņās. Atver lapu vai lietotni pats.","Izmanto garas, atšķirīgas paroles un paroļu pārvaldnieku.","Ieslēdz divpakāpju autentifikāciju un uzstādi atjauninājumus."];
+const TYPES = [
+  {min:9, who:"Digitālais paranoiķis",
+   joke:"Apsveicam! Tu esi cilvēks, kura mamma, kad lūdz naudu, vispirms atbild uz trim drošības jautājumiem. Tu ignorē Latvijas Pasta īsziņas, arī tad, ja tiešām gaidi kādu paku. Tavā parolē noteikti ir burts ķ. Kamera Tev vienmēr ir aizsegta, un Tavi draugi Tevi bez atļaujas nefotografē. Krāpnieki no Tevis baidās, un Tavi draugi arī mazliet. Bet Tavi eiro ir drošībā!"},
+  {min:7, who:"Piesardzīgais skeptiķis",
+   joke:"Tu vairs nekrīti uz Nigērijas prinča mantojumu, un \"bankas\" e-pastam ar steidzamu saiti Tu uzmet aci tieši tik ilgi, lai to izdzēstu. Taču telefona atjauninājums pie Tevis gaida \"rīt no rīta\" jau trešo nedēļu, un Tava garā, skaistā parole ir viena un tā pati visās vietnēs, ieskaitot to forumu no 2012. gada. Krāpnieki ar Tevi iztērē daudz laika un aiziet tukšām rokām. Vēl pāris ieradumu, un Tu būsi neieņemams cietoksnis!"},
+  {min:5, who:"Laimīgais optimists",
+   joke:"Tu tici cilvēkiem. Arī tiem, kas zvana no \"bankas drošības dienesta\" un lūdz \"tikai mazliet apstiprināt Smart-ID\". Tava parole ir \"Parole123!\", jo izsaukuma zīme to padara neuzlaužamu. Kafejnīcas tīkls \"Free_WiFi_100%_Drošs\" Tev šķiet tikpat uzticams, kā nosaukums sola. Krāpnieki Tevi atceras ar siltumu, bet visu vēl nav dabūjuši. Daži jauni ieradumi, un viņi pazudīs no Taviem kontaktiem!"},
+  {min:3, who:"Krāpnieku mīlulis",
+   joke:"Tev Latvijas Pasts \"aiztur paku\" trīsreiz nedēļā, un Tu katru reizi godīgi samaksā 1,99 eiro. \"Microsoft tehniskais atbalsts\" zvana Tev biežāk nekā mamma, un jūs jau esat uz \"tu\". Atjauninājumi palēnina telefonu, un vispār, kam gan vajadzētu uzlauzt tieši Tevi? Krāpnieki Tev sūta Ziemassvētku kartītes. Labā ziņa: viss ir labojams, un šis tests bija pirmais solis."},
+  {min:0, who:"Atvērtā grāmata ar PIN kodu uz vāka",
+   joke:"Apsveicam, Tu esi krāpnieku gada klients! Parole ir uzlīmēta uz monitora, PIN kods ir 1234, un uz \"Čau, mammu!\" ziņu Tu jau pārskaitīji naudu. Divreiz. Tavs bankas konts ir kā kafejnīcas Wi-Fi: bez paroles un pieejams visiem. Bet nekas, arī lielākie drošības eksperti sāka ar jautājumu \"Kas ir pikšķerēšana?\". Izlasi skaidrojumus un spēlē vēlreiz. To krāpnieki negaida!"}
+];
+const typeOf = s => TYPES.find(t => s >= t.min);
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fresh = () => { const ids = shuffle(Q.map((_, k) => k)).slice(0, N); return {ids, ord: ids.map(() => shuffle([0,1,2,3])), i:0, picks:[]}; };
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const toTop = () => { const m = document.querySelector("main"); if (window.scrollY > m.offsetTop) window.scrollTo({top: m.offsetTop, behavior: calm ? "auto" : "smooth"}); };
+let st = fresh();
+
+function choose(k){ if (st.i < N && st.picks[st.i] === undefined){ st.picks[st.i] = k; render(true); } }
+function next(){ if (st.i < N && st.picks[st.i] !== undefined){ st.i++; render(); toTop(); } }
+function again(){ st = fresh(); render(); toTop(); }
+
+function render(justAnswered){
+  $("bar").style.width = (st.picks.length / N * 100) + "%";
+  if (st.i >= N) return result();
+  $("count").textContent = "Jautājums " + (st.i + 1) + " no " + N;
+  const q = Q[st.ids[st.i]], ord = st.ord[st.i], pick = st.picks[st.i], answered = pick !== undefined;
+  let h = "<h2>" + esc(q.q) + "</h2><div class=\"opts\">" + ord.map((k, pos) => {
+    let c = "opt", m = "";
+    if (answered && k === q.a){ c += " right"; m = "✓"; }
+    else if (answered && k === pick){ c += " wrong"; m = "✗"; }
+    return "<button class=\"" + c + "\" data-k=\"" + k + "\"" + (answered ? " disabled" : "") + "><span class=\"l\">" + L[pos] + "</span><span>" + esc(q.o[k]) + "</span><span class=\"m\" aria-hidden=\"true\">" + m + "</span></button>";
+  }).join("") + "</div>";
+  if (answered){
+    const ok = pick === q.a;
+    h += "<div class=\"fb" + (ok ? "" : " bad") + "\" id=\"fb\" role=\"status\"><b>" + (ok ? "Pareizi!" : "Nepareizi.") + "</b>" + esc(q.e) +
+         "<small>Avoti: " + q.s.map(s => "<a href=\"" + esc(s[1]) + "\" target=\"_blank\" rel=\"noopener\">" + esc(s[0]) + "</a>").join("; ") + "</small></div>" +
+         "<button class=\"go\" id=\"next\">" + (st.i + 1 < N ? "Nākamais jautājums" : "Skatīt rezultātu") + "</button>";
+  }
+  $("app").innerHTML = h;
+  $("app").querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => choose(+b.dataset.k)));
+  if (answered){
+    $("next").addEventListener("click", next);
+    if (justAnswered){
+      $("next").focus({preventScroll: true});
+      const r = $("next").getBoundingClientRect();
+      if (r.bottom > innerHeight) $("next").scrollIntoView({block: "end", behavior: calm ? "auto" : "smooth"});
+    }
+  }
+}
+
+function shareText(score, t){
+  return "Es esmu \"" + t.who + "\" (" + score + "/" + N + ") kiberdrošības testā. " + TITLE + ": " + URL_;
+}
+
+function result(){
+  const rows = st.ids.map((id, n) => ({q:Q[id], p:st.picks[n]}));
+  const score = rows.filter(r => r.p === r.q.a).length, t = typeOf(score), txt = shareText(score, t);
+  const enc = encodeURIComponent;
+  $("count").textContent = "Pabeigts";
+  $("app").innerHTML =
+    "<div class=\"card\" id=\"card\"><p class=\"tag\">Mans kiberdrošības tips</p><div class=\"pts\">" + score + "/" + N + "</div>" +
+    "<h2 class=\"who\">" + esc(t.who) + "</h2><p class=\"joke\">" + esc(t.joke) + "</p>" +
+    "<div class=\"meter\" aria-hidden=\"true\">" + rows.map((r, n) => "<span" + (n < score ? " class=\"on\"" : "") + "></span>").join("") + "</div>" +
+    "<div class=\"foot\">" + esc(TITLE) + " · pamēģini arī tu</div></div>" +
+    "<div class=\"share\"><button class=\"go\" id=\"copy\">Kopēt rezultātu ar saiti</button>" +
+    "<a href=\"https://wa.me/?text=" + enc(txt) + "\" target=\"_blank\" rel=\"noopener\">WhatsApp</a>" +
+    "<a href=\"https://www.facebook.com/sharer/sharer.php?u=" + enc(URL_) + "\" target=\"_blank\" rel=\"noopener\">Facebook</a>" +
+    "<a href=\"https://x.com/intent/post?text=" + enc(txt) + "\" target=\"_blank\" rel=\"noopener\">X</a></div>" +
+    "<p class=\"msg\" id=\"msg\" role=\"status\"></p>" +
+    "<h3>Tavas atbildes</h3><ol class=\"rev\">" + rows.map((r, n) => {
+      const ok = r.p === r.q.a;
+      return "<li" + (ok ? "" : " class=\"x\"") + "><span class=\"k\" aria-label=\"" + (ok ? "pareizi" : "nepareizi") + "\">" + (ok ? "✓" : "✗") + "</span><div><b>" + (n + 1) + ". " + esc(r.q.t) + "</b>" +
+        (ok ? "<span class=\"c\">" + esc(r.q.o[r.q.a]) + "</span>"
+            : "<span>Tava atbilde: " + esc(r.q.o[r.p]) + "</span><span class=\"c\">Pareizi: " + esc(r.q.o[r.q.a]) + "</span>") +
+        "</div></li>";
+    }).join("") + "</ol>" +
+    "<h3>Trīs galvenie padomi</h3><ol class=\"tips\">" + TIPS.map(x => "<li>" + esc(x) + "</li>").join("") + "</ol>" +
+    "<button class=\"go\" id=\"again\">Spēlēt vēlreiz ar citiem jautājumiem</button>";
+  $("again").addEventListener("click", again);
+  $("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(txt); $("msg").textContent = "Nokopēts! Ielīmē to ziņā draugiem."; }
+    catch (e) {
+      $("msg").textContent = "Pārlūks neļāva nokopēt automātiski. Iezīmē tekstu zemāk un nokopē to pats.";
+      if (!$("manual")){ const a = document.createElement("textarea"); a.id = "manual"; a.rows = 3; a.readOnly = true; a.value = txt; $("msg").after(a); }
+      $("manual").focus(); $("manual").select();
+    }
+  });
+}
+
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || /^(TEXTAREA|INPUT|SELECT)$/.test(e.target.tagName)) return;
+  const k = e.key.toLowerCase();
+  if (st.i < N && st.picks[st.i] === undefined){
+    let pos = "abcd".indexOf(k); if (pos < 0) pos = "1234".indexOf(k);
+    if (pos >= 0 && k.length === 1){ e.preventDefault(); choose(st.ord[st.i][pos]); }
+  } else if (st.i < N && (k === "enter" || k === "arrowright")){
+    if (e.target.tagName === "A") return;
+    e.preventDefault(); next();
+  }
+});
+
+window.claude?.hot?.snapshot?.(() => st);
+function start(d){
+  if (d && Array.isArray(d.ids) && d.ids.length === N && d.ids.every(k => Q[k])) st = {ids:d.ids, ord:d.ord, i:d.i|0, picks:d.picks || []};
+  render();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
