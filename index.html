@@ -80,6 +80,7 @@ ol.tips{padding-left:20px}ol.tips li{margin-bottom:8px}
 .card .who{font:700 clamp(28px,6vw,44px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 14px;max-width:85%}
 .card .pts{position:absolute;right:clamp(16px,3vw,32px);top:clamp(16px,3vw,28px);font:700 clamp(28px,6vw,44px)/1 "Inter Tight",Inter,sans-serif;color:var(--lime)}
 .card .joke{margin:0;font-size:17px;line-height:1.6;max-width:62ch}
+.card .miss{margin:14px 0 0;font-size:15px;line-height:1.5;color:var(--lime);max-width:62ch}
 .card .meter{display:flex;gap:5px;margin:20px 0 16px}
 .card .meter span{flex:1;height:10px;border-radius:5px;background:rgba(255,255,255,.18)}
 .card .meter span.on{background:var(--lime)}
@@ -281,16 +282,16 @@ const URL_ = /\.github\.io$/.test(location.hostname) ? location.origin + locatio
 const TITLE = "Noskaidro, cik pasargāts esi no ļaundariem internetā";
 const TIPS = ["Neklikšķini uz saitēm steidzamās ziņās. Atver lapu vai lietotni pats.","Izmanto garas, atšķirīgas paroles un paroļu pārvaldnieku.","Ieslēdz divpakāpju autentifikāciju un uzstādi atjauninājumus."];
 const TYPES = [
-  {min:9, who:"Digitālais paranoiķis",
-   joke:"Apsveicam! Tu esi cilvēks, kura mamma, kad lūdz naudu, vispirms atbild uz trim drošības jautājumiem. Tu ignorē Latvijas Pasta īsziņas, arī tad, ja tiešām gaidi kādu paku. Tavā parolē noteikti ir burts ķ. Kamera Tev vienmēr ir aizsegta, un Tavi draugi Tevi bez atļaujas nefotografē. Krāpnieki no Tevis baidās, un Tavi draugi arī mazliet. Bet Tavi eiro ir drošībā!"},
+  {min:9, who:"Digitālais sargs",
+   joke:"Krāpnieki, ieraugot tavu numuru, nopūšas un zvana nākamajam. Tu atpazīsti viltus saites, zvanus un \"aizturētās pakas\", tāpēc tuvinieki var droši nākt pie tevis pēc padoma."},
   {min:7, who:"Piesardzīgais skeptiķis",
-   joke:"Tu vairs nekrīti uz Nigērijas prinča mantojumu, un \"bankas\" e-pastam ar steidzamu saiti Tu uzmet aci tieši tik ilgi, lai to izdzēstu. Taču telefona atjauninājums pie Tevis gaida \"rīt no rīta\" jau trešo nedēļu, un Tava garā, skaistā parole ir viena un tā pati visās vietnēs, ieskaitot to forumu no 2012. gada. Krāpnieki ar Tevi iztērē daudz laika un aiziet tukšām rokām. Vēl pāris ieradumu, un Tu būsi neieņemams cietoksnis!"},
-  {min:5, who:"Laimīgais optimists",
-   joke:"Tu tici cilvēkiem. Arī tiem, kas zvana no \"bankas drošības dienesta\" un lūdz \"tikai mazliet apstiprināt Smart-ID\". Tava parole ir \"Parole123!\", jo izsaukuma zīme to padara neuzlaužamu. Kafejnīcas tīkls \"Free_WiFi_100%_Drošs\" Tev šķiet tikpat uzticams, kā nosaukums sola. Krāpnieki Tevi atceras ar siltumu, bet visu vēl nav dabūjuši. Daži jauni ieradumi, un viņi pazudīs no Taviem kontaktiem!"},
-  {min:3, who:"Krāpnieku mīlulis",
-   joke:"Tev Latvijas Pasts \"aiztur paku\" trīsreiz nedēļā, un Tu katru reizi godīgi samaksā 1,99 eiro. \"Microsoft tehniskais atbalsts\" zvana Tev biežāk nekā mamma, un jūs jau esat uz \"tu\". Atjauninājumi palēnina telefonu, un vispār, kam gan vajadzētu uzlauzt tieši Tevi? Krāpnieki Tev sūta Ziemassvētku kartītes. Labā ziņa: viss ir labojams, un šis tests bija pirmais solis."},
-  {min:0, who:"Atvērtā grāmata ar PIN kodu uz vāka",
-   joke:"Apsveicam, Tu esi krāpnieku gada klients! Parole ir uzlīmēta uz monitora, PIN kods ir 1234, un uz \"Čau, mammu!\" ziņu Tu jau pārskaitīji naudu. Divreiz. Tavs bankas konts ir kā kafejnīcas Wi-Fi: bez paroles un pieejams visiem. Bet nekas, arī lielākie drošības eksperti sāka ar jautājumu \"Kas ir pikšķerēšana?\". Izlasi skaidrojumus un spēlē vēlreiz. To krāpnieki negaida!"}
+   joke:"Krāpniekiem ar tevi jāstrādā virsstundas, un parasti tas neatmaksājas. Lielāko daļu triku tu atpazīsti uzreiz, bet atlikušie ir viltīgi tieši tāpēc, ka izskatās ticami."},
+  {min:5, who:"Uzmanīgais optimists",
+   joke:"Krāpnieki tevi vēl cer pierunāt, bet ar katru testu viņu cerības sarūk. Pusi triku tu jau pazīsti, un pāris jaunu ieradumu aizvērs arī pārējās durvis."},
+  {min:3, who:"Drošības mācekls",
+   joke:"Krāpnieki pagaidām priecājas, bet ne uz ilgu laiku. Viņu triki ir veidoti tā, lai izskatītos ticami, tāpēc kļūdīties ir normāli, un ar katru reizi tu kļūsi uzmanīgāks."},
+  {min:0, who:"Pirmais solis",
+   joke:"Krāpnieki vēl nezina, ka tu tikko sāki mācīties. Svarīgākais jau izdarīts: tu pārbaudīji sevi, un tagad zini vairāk nekā pirms piecām minūtēm."}
 ];
 const typeOf = s => TYPES.find(t => s >= t.min);
 
@@ -347,6 +348,7 @@ function result(){
   $("app").innerHTML =
     "<div class=\"card\" id=\"card\"><p class=\"tag\">Mans kiberdrošības tips</p><div class=\"pts\">" + score + "/" + N + "</div>" +
     "<h2 class=\"who\">" + esc(t.who) + "</h2><p class=\"joke\">" + esc(t.joke) + "</p>" +
+    (rows.some(r => r.p !== r.q.a) ? "<p class=\"miss\"><b>Vērts pārlasīt:</b> " + rows.filter(r => r.p !== r.q.a).map(r => esc(r.q.t)).join("; ") + ".</p>" : "<p class=\"miss\"><b>Nevienas kļūdas!</b> Padalies ar testu ar tuviniekiem, lai viņi būtu tikpat drošībā.</p>") +
     "<div class=\"meter\" aria-hidden=\"true\">" + rows.map((r, n) => "<span" + (n < score ? " class=\"on\"" : "") + "></span>").join("") + "</div>" +
     "<div class=\"foot\">" + esc(TITLE) + " · pamēģini arī tu</div></div>" +
     "<div class=\"share\"><button class=\"go\" id=\"copy\">Kopēt rezultātu ar saiti</button>" +
